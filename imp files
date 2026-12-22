@@ -1,0 +1,19 @@
+## Security Audit – Sensitive Data Locations
+
+| Sr. No. | File / Module | Line Number(s) | Security Finding |
+|:---:|---|:---:|---|
+| 1 | `docker-compose.yml` | 11–12, 24, 53, 60, 89, 95 | ⚠️ Default database passwords and Django secret key |
+| 2 | `backend/config/settings.py` | 10, 84, 156 | ⚠️ Secret key, database password fallbacks, and SMTP password |
+| 3 | `backend/apps/accounts/views.py` | 36, 102, 240 | Login password handling and SMTP checks |
+| 4 | `backend/apps/accounts/management/commands/seed_erp.py` | 123 | ⚠️ Hardcoded seed user password |
+| 5 | `server/db.ts` | 1235 | ⚠️ Hardcoded demo password |
+| 6 | `server.ts` | 93, 397, 458, 565 | Session secret and login/register password handling |
+| 7 | `server/authConfig.ts` | 46 | Login password handling |
+| 8 | `server/emailService.ts` | 22, 87 | SMTP password |
+| 9 | `backend/apps/reports/views.py` | 320 | Gemini API key |
+| 10 | `server/aarya.ts` | 40 | Gemini API key |
+| 11 | `backend/apps/market_data/views.py` | 18 | Market data API key |
+| 12 | `server/marketService.ts` | 175, 234, 244 | Market provider API keys |
+| 13 | `backend/apps/communications/views.py` | 67 | WhatsApp webhook secret |
+| 14 | `server/aiOpsService.ts` | 255–261, 761 | WhatsApp and voice API keys and secrets |
+| 15 | `src/components/views/SettingsView.tsx` | Not specified | Not specified |
