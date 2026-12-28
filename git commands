@@ -1,0 +1,16 @@
+Add all files to Git:
+
+git add .
+
+Commit your changes:
+
+git commit -m "feat: complete end-to-end CI/CD setup"
+
+Push to Forgejo (this triggers the pipeline!):
+
+git push -u origin master
+
+If your default branch is main instead of master:
+
+git branch -M main
+git push -u origin main
